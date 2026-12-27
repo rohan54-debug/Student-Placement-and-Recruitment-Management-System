@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Pending Approvals{% endblock %}
+{% block content %}
+<h3 class="mb-3">Pending Registrations</h3>
+<div class="card shadow-sm"><div class="table-responsive"><table class="table table-hover mb-0">
+  <thead><tr><th>Username</th><th>Name</th><th>Email</th><th>Role</th><th>Registered</th><th></th></tr></thead>
+  {% for u in users %}
+  <tr><td>{{ u.username }}</td><td>{{ u.get_full_name|default:"-" }}</td><td>{{ u.email }}</td><td>{{ u.get_role_display }}</td><td>{{ u.date_joined|date:"d M Y H:i" }}</td>
+    <td class="text-nowrap">
+      <form method="post" action="{% url 'placement:approve' u.pk %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-success">Approve</button></form>
+      <form method="post" action="{% url 'placement:reject' u.pk %}" class="d-inline" onsubmit="return confirm('Reject and delete this registration?')">{% csrf_token %}<button class="btn btn-sm btn-danger">Reject</button></form>
+    </td></tr>
+  {% empty %}<tr><td colspan="6" class="text-center text-muted py-3">No pending registrations 🎉</td></tr>{% endfor %}
+</table></div></div>
+{% endblock %}

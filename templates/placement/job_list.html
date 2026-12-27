@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Jobs{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h3>Job Requirements</h3><a class="btn btn-primary" href="{% url 'placement:job_add' %}">+ Add Job</a></div>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-3"><input class="form-control" name="domain" value="{{ domain }}" placeholder="Domain"></div>
+  <div class="col-md-3"><input class="form-control" name="location" value="{{ location }}" placeholder="Location"></div>
+  <div class="col-md-3"><input class="form-control" name="package" value="{{ package }}" placeholder="Min package (LPA)"></div>
+  <div class="col-md-2"><button class="btn btn-secondary w-100">Filter</button></div>
+</form>
+<div class="card shadow-sm"><div class="table-responsive"><table class="table table-hover mb-0">
+  <thead><tr><th>Company</th><th>Position</th><th>Domain</th><th>Package</th><th>Location</th><th>Apps</th><th>Status</th><th></th></tr></thead>
+  {% for j in jobs %}
+  <tr><td>{{ j.company.name }}</td><td>{{ j.position }}</td><td>{{ j.domain }}</td><td>{{ j.package }} LPA</td><td>{{ j.location }}</td><td>{{ j.app_count }}</td>
+    <td>{% if j.is_open %}<span class="badge bg-success">Open</span>{% else %}<span class="badge bg-secondary">Closed</span>{% endif %}</td>
+    <td class="text-nowrap">
+      <a class="btn btn-sm btn-outline-info" href="{% url 'placement:job_eligible' j.pk %}">Eligible</a>
+      <a class="btn btn-sm btn-outline-primary" href="{% url 'placement:job_edit' j.pk %}">Edit</a>
+      <form method="post" action="{% url 'placement:job_notify' j.pk %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-outline-success">Notify</button></form>
+      <form method="post" action="{% url 'placement:job_delete' j.pk %}" class="d-inline" onsubmit="return confirm('Delete this job?')">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Delete</button></form>
+    </td></tr>
+  {% empty %}<tr><td colspan="8" class="text-center text-muted py-3">No jobs found.</td></tr>{% endfor %}
+</table></div></div>
+{% endblock %}

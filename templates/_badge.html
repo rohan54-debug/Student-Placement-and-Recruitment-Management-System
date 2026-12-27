@@ -1,0 +1,1 @@
+<span class="badge bg-{% if status == 'Selected' %}success{% elif status == 'Rejected' or status == 'Opted Out' %}danger{% elif status == 'Shortlisted' or status == 'Interview Scheduled' %}info text-dark{% elif status == 'Approved' %}primary{% else %}warning text-dark{% endif %}">{{ status }}</span>

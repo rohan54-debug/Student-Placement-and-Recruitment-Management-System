@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Welcome, {{ user.get_full_name|default:user.username }}</h3>
+  <span>Status: {% include '_badge.html' with status=profile.status %} {% if profile.is_placed %}<span class="badge bg-success">Placed 🎉</span>{% endif %}</span>
+</div>
+{% if not profile.resume or not profile.skills %}
+<div class="alert alert-warning">Your profile is incomplete. <a href="{% url 'students:profile_edit' %}">Complete it now</a> (resume and skills are needed to apply).</div>
+{% endif %}
+{% if profile.status == 'Registered' %}<div class="alert alert-info">Waiting for admin approval.</div>{% endif %}
+<div class="row g-3 mb-4 text-center">
+  <div class="col-6 col-md-3"><div class="card stat-card shadow-sm"><div class="card-body"><p class="text-muted mb-0">Applications</p><h2>{{ total_apps }}</h2></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card shadow-sm"><div class="card-body"><p class="text-muted mb-0">In Process</p><h2 class="text-warning">{{ in_process }}</h2></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card shadow-sm"><div class="card-body"><p class="text-muted mb-0">Selected</p><h2 class="text-success">{{ selected }}</h2></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card shadow-sm"><div class="card-body"><p class="text-muted mb-0">Rejected</p><h2 class="text-danger">{{ rejected }}</h2></div></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-md-6"><div class="card shadow-sm"><div class="card-body">
+    <h5>Upcoming Interviews</h5>
+    {% for i in upcoming %}<p class="mb-1">📅 {{ i.date }} {{ i.time }} - {{ i.application.job.company.name }} ({{ i.location }})</p>{% empty %}<p class="text-muted">No upcoming interviews.</p>{% endfor %}
+  </div></div></div>
+  <div class="col-md-6"><div class="card shadow-sm"><div class="card-body">
+    <h5>Latest Notifications</h5>
+    {% for n in notes %}<p class="mb-1">🔔 {{ n.message }}</p>{% empty %}<p class="text-muted">Nothing yet.</p>{% endfor %}
+    <a href="{% url 'students:notifications' %}">See all</a>
+  </div></div></div>
+</div>
+<div class="mt-4">
+  <a class="btn btn-primary" href="{% url 'students:jobs' %}">Browse Jobs</a>
+  <a class="btn btn-outline-primary" href="{% url 'students:profile_edit' %}">Edit Profile</a>
+  <a class="btn btn-outline-danger" href="{% url 'students:opt_out' %}">{% if profile.status == 'Opted Out' %}Opt In Again{% else %}Opt Out of Placement{% endif %}</a>
+</div>
+{% endblock %}

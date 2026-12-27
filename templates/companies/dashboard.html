@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Company Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-1">{{ company.name }}</h3>
+<p class="text-muted">Company ID: {{ company.company_id }} | {{ company.location }} | {{ company.domain }}</p>
+<div class="row g-3 mb-4 text-center">
+  <div class="col-6 col-md-3"><div class="card stat-card shadow-sm"><div class="card-body"><p class="text-muted mb-0">Jobs Posted</p><h2>{{ job_count }}</h2></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card shadow-sm"><div class="card-body"><p class="text-muted mb-0">Applications</p><h2>{{ app_count }}</h2></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card shadow-sm"><div class="card-body"><p class="text-muted mb-0">Shortlisted</p><h2 class="text-info">{{ shortlisted }}</h2></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card shadow-sm"><div class="card-body"><p class="text-muted mb-0">Selected</p><h2 class="text-success">{{ selected }}</h2></div></div></div>
+</div>
+<div class="card shadow-sm mb-3"><div class="card-body">
+  <div class="d-flex justify-content-between"><h5>Company Profile</h5><a class="btn btn-sm btn-outline-primary" href="{% url 'companies:profile' %}">Manage Information</a></div>
+  <table class="table table-sm mb-0">
+    <tr><th width="200">Company ID</th><td>{{ company.company_id }}</td></tr>
+    <tr><th>Company Name</th><td>{{ company.name }}</td></tr>
+    <tr><th>Login Email</th><td>{{ user.email }}</td></tr>
+    <tr><th>Location</th><td>{{ company.location }}</td></tr>
+    <tr><th>Domain</th><td>{{ company.domain }}</td></tr>
+    <tr><th>Head Office</th><td>{{ company.head_office|default:"-" }}</td></tr>
+    <tr><th>Phone</th><td>{{ company.phone|default:"-" }}</td></tr>
+    <tr><th>Branches</th><td>{{ company.branches|default:"-" }}</td></tr>
+    <tr><th>LinkedIn</th><td>{% if company.linkedin %}<a href="{{ company.linkedin }}" target="_blank" rel="noopener">{{ company.linkedin }}</a>{% else %}-{% endif %}</td></tr>
+  </table>
+</div></div>
+<div class="card shadow-sm mb-3"><div class="card-body">
+  <h5>Recent Applications</h5>
+  {% for a in recent %}<p class="mb-1">{{ a.student }} → {{ a.job.position }} {% include '_badge.html' with status=a.status %}</p>{% empty %}<p class="text-muted">No applications yet.</p>{% endfor %}
+</div></div>
+<a class="btn btn-primary" href="{% url 'companies:job_add' %}">+ Add Job</a>
+<a class="btn btn-outline-primary" href="{% url 'companies:applications' %}">View Applications</a>
+{% endblock %}

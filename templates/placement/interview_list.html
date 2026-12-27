@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Interviews{% endblock %}
+{% block content %}
+<h3 class="mb-3">Interview Records</h3>
+<p class="text-muted">To schedule a new interview, open <a href="{% url 'placement:application_list' %}">Applications</a> and click "Schedule Interview".</p>
+<div class="card shadow-sm"><div class="table-responsive"><table class="table table-hover mb-0">
+  <thead><tr><th>Student</th><th>Company</th><th>Position</th><th>Date</th><th>Time</th><th>Location</th><th>Mode</th><th></th></tr></thead>
+  {% for i in interviews %}
+  <tr><td>{{ i.application.student }}</td><td>{{ i.application.job.company.name }}</td><td>{{ i.application.job.position }}</td><td>{{ i.date }}</td><td>{{ i.time }}</td><td>{{ i.location }}</td><td>{{ i.mode }}</td>
+    <td class="text-nowrap"><a class="btn btn-sm btn-outline-primary" href="{% url 'placement:interview_edit' i.pk %}">Edit</a>
+      <form method="post" action="{% url 'placement:interview_delete' i.pk %}" class="d-inline" onsubmit="return confirm('Delete interview?')">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+  {% empty %}<tr><td colspan="8" class="text-center text-muted py-3">No interviews scheduled.</td></tr>{% endfor %}
+</table></div></div>
+{% endblock %}

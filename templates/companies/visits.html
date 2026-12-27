@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Campus Visits{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-md-5"><div class="card shadow-sm"><div class="card-body">
+    <h5>Add Visit Record</h5>
+    <form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+      {% for field in form %}<div class="mb-2"><label class="form-label">{{ field.label }}</label>{{ field }}
+      {% for e in field.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}</div>{% endfor %}
+      <button class="btn btn-primary">Save</button>
+    </form>
+  </div></div></div>
+  <div class="col-md-7">
+    {% for v in visits %}
+    <div class="card shadow-sm mb-2"><div class="card-body">
+      <h6>{{ v.visit_date }} - {{ v.purpose }}</h6><p class="mb-1">{{ v.notes|linebreaksbr }}</p>
+      {% if v.photo %}<img src="{{ v.photo.url }}" class="img-fluid rounded" style="max-height:200px">{% endif %}
+    </div></div>
+    {% empty %}<p class="text-muted">No visits recorded.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

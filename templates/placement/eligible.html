@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Eligible Students{% endblock %}
+{% block content %}
+<h3>Eligible Students</h3>
+<p class="text-muted">{{ job.position }} @ {{ job.company.name }} | Domain: {{ job.domain }} | Min %: {{ job.min_percentage }} | Year: {{ job.eligible_passout_year|default:"All" }}</p>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-4"><input class="form-control" name="domain" value="{{ domain }}" placeholder="Narrow by domain"></div>
+  <div class="col-md-3"><input class="form-control" name="year" value="{{ year }}" placeholder="Narrow by passout year"></div>
+  <div class="col-md-2"><button class="btn btn-secondary w-100">Filter</button></div>
+</form>
+<div class="card shadow-sm"><div class="table-responsive"><table class="table table-hover mb-0">
+  <thead><tr><th>Name</th><th>Domain</th><th>Year</th><th>%</th><th>Skills</th></tr></thead>
+  {% for s in students %}<tr><td><a href="{% url 'placement:student_detail' s.pk %}">{{ s }}</a></td><td>{{ s.domain }}</td><td>{{ s.passout_year }}</td><td>{{ s.percentage }}</td><td>{{ s.skills }}</td></tr>
+  {% empty %}<tr><td colspan="5" class="text-center text-muted py-3">No eligible students.</td></tr>{% endfor %}
+</table></div></div>
+<a class="btn btn-link" href="{% url 'placement:job_list' %}">← Back to jobs</a>
+{% endblock %}

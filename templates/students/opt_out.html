@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Opt Out{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-6"><div class="card shadow-sm"><div class="card-body">
+  {% if profile.status == 'Opted Out' %}
+    <h4>Opt back in?</h4><p>You are currently opted out. Opting in lets you apply for jobs again.</p>
+    <form method="post">{% csrf_token %}<button class="btn btn-success">Yes, Opt In</button></form>
+  {% else %}
+    <h4>Opt out from placement?</h4>
+    <p>You will stop receiving job notifications and cannot apply for new jobs. You can opt in again anytime.</p>
+    <form method="post">{% csrf_token %}<button class="btn btn-danger">Yes, Opt Out</button>
+    <a class="btn btn-secondary" href="{% url 'students:dashboard' %}">Cancel</a></form>
+  {% endif %}
+</div></div></div></div>
+{% endblock %}

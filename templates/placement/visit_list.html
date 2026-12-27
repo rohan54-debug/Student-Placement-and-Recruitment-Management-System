@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Company Visits{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h3>Company Visit Records</h3><a class="btn btn-primary" href="{% url 'placement:visit_add' %}">+ Add Visit</a></div>
+<div class="row g-3">
+  {% for v in visits %}
+  <div class="col-md-6"><div class="card shadow-sm h-100"><div class="card-body">
+    <h6>{{ v.company.name }} - {{ v.visit_date }}</h6><p class="mb-1">{{ v.purpose }}</p><p class="small text-muted">{{ v.notes|linebreaksbr }}</p>
+    {% if v.photo %}<img src="{{ v.photo.url }}" class="img-fluid rounded" style="max-height:180px">{% endif %}
+  </div></div></div>
+  {% empty %}<p class="text-muted">No visit records.</p>{% endfor %}
+</div>
+{% endblock %}

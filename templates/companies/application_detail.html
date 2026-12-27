@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Applicant{% endblock %}
+{% block content %}
+<div class="card shadow-sm"><div class="card-body">
+  <h4>{{ s }} <small class="text-muted">applied for {{ app.job.position }}</small></h4>
+  <p>{% include '_badge.html' with status=app.status %}</p>
+  <table class="table table-sm">
+    <tr><th width="200">Email</th><td>{{ s.user.email }}</td></tr>
+    <tr><th>Phone</th><td>{{ s.phone }}</td></tr>
+    <tr><th>Qualification</th><td>{{ s.qualification }} ({{ s.percentage }}%)</td></tr>
+    <tr><th>Passout Year</th><td>{{ s.passout_year }}</td></tr>
+    <tr><th>Domain</th><td>{{ s.domain }}</td></tr>
+    <tr><th>Skills</th><td>{{ s.skills }}</td></tr>
+    <tr><th>Experience</th><td>{{ s.experience }}</td></tr>
+    <tr><th>Certifications</th><td>{{ s.certifications|linebreaksbr }}</td></tr>
+    <tr><th>Projects</th><td>{{ s.projects|linebreaksbr }}</td></tr>
+    <tr><th>LinkedIn</th><td>{% if s.linkedin %}<a href="{{ s.linkedin }}" target="_blank" rel="noopener">{{ s.linkedin }}</a>{% else %}-{% endif %}</td></tr>
+    <tr><th>GitHub</th><td>{% if s.github %}<a href="{{ s.github }}" target="_blank" rel="noopener">{{ s.github }}</a>{% else %}-{% endif %}</td></tr>
+    <tr><th>Resume</th><td>{% if s.resume %}<a href="{{ s.resume.url }}" target="_blank">Download PDF</a>{% else %}-{% endif %}</td></tr>
+  </table>
+  <a class="btn btn-primary" href="{% url 'companies:application_update' app.pk %}">Update Status / Add Notes</a>
+  <a class="btn btn-link" href="{% url 'companies:applications' %}">← Back</a>
+</div></div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Students{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h3>Students</h3><a class="btn btn-primary" href="{% url 'placement:student_register' %}">+ Register Student</a></div>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-3"><input class="form-control" name="q" value="{{ q }}" placeholder="Name / username / skill"></div>
+  <div class="col-md-3"><input class="form-control" name="domain" value="{{ domain }}" placeholder="Domain"></div>
+  <div class="col-md-2"><input class="form-control" name="year" value="{{ year }}" placeholder="Passout year"></div>
+  <div class="col-md-2"><select name="status" class="form-select"><option value="">All status</option>{% for v, l in status_choices %}<option value="{{ v }}" {% if status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><button class="btn btn-secondary w-100">Filter</button></div>
+</form>
+<div class="card shadow-sm"><div class="table-responsive"><table class="table table-hover mb-0">
+  <thead><tr><th>Name</th><th>Domain</th><th>Year</th><th>%</th><th>Status</th><th>Placed</th><th></th></tr></thead>
+  {% for s in students %}
+  <tr><td><a href="{% url 'placement:student_detail' s.pk %}">{{ s }}</a><br><small class="text-muted">{{ s.user.email }}</small></td><td>{{ s.domain }}</td><td>{{ s.passout_year }}</td><td>{{ s.percentage }}</td>
+    <td>{% include '_badge.html' with status=s.status %}</td><td>{% if s.is_placed %}✅{% else %}-{% endif %}</td>
+    <td class="text-nowrap"><a class="btn btn-sm btn-outline-primary" href="{% url 'placement:student_edit' s.pk %}">Edit</a>
+      <form method="post" action="{% url 'placement:student_delete' s.pk %}" class="d-inline" onsubmit="return confirm('Delete this student?')">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+  {% empty %}<tr><td colspan="7" class="text-center text-muted py-3">No students found.</td></tr>{% endfor %}
+</table></div></div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Student Detail{% endblock %}
+{% block content %}
+<div class="card shadow-sm"><div class="card-body">
+  <h4>{{ s }} {% include '_badge.html' with status=s.status %}</h4>
+  <table class="table table-sm mt-3">
+    <tr><th width="200">Email / Phone</th><td>{{ s.user.email }} / {{ s.phone }}</td></tr>
+    <tr><th>Address</th><td>{{ s.address|default:"-" }}</td></tr>
+    <tr><th>Qualification</th><td>{{ s.qualification }} ({{ s.percentage }}%)</td></tr>
+    <tr><th>Passout Year / Domain</th><td>{{ s.passout_year }} / {{ s.domain }}</td></tr>
+    <tr><th>Skills</th><td>{{ s.skills }}</td></tr>
+    <tr><th>Experience</th><td>{{ s.experience }}</td></tr>
+    <tr><th>Certifications</th><td>{{ s.certifications|linebreaksbr }}</td></tr>
+    <tr><th>Projects</th><td>{{ s.projects|linebreaksbr }}</td></tr>
+    <tr><th>Links</th><td>{% if s.linkedin %}<a href="{{ s.linkedin }}" target="_blank" rel="noopener">LinkedIn</a> {% endif %}{% if s.github %}<a href="{{ s.github }}" target="_blank" rel="noopener">GitHub</a> {% endif %}{% if s.portfolio %}<a href="{{ s.portfolio }}" target="_blank" rel="noopener">Portfolio</a>{% endif %}</td></tr>
+    <tr><th>Resume</th><td>{% if s.resume %}<a href="{{ s.resume.url }}" target="_blank">Download PDF</a>{% else %}-{% endif %}</td></tr>
+  </table>
+  <h5>Applications</h5>
+  {% for a in s.applications.all %}<p class="mb-1">{{ a.job.position }} @ {{ a.job.company.name }} {% include '_badge.html' with status=a.status %}</p>{% empty %}<p class="text-muted">None.</p>{% endfor %}
+  <a class="btn btn-link" href="{% url 'placement:student_list' %}">← Back</a>
+</div></div>
+{% endblock %}

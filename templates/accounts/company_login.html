@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Company Login{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-5">
+  <div class="card shadow-sm"><div class="card-body">
+    <h4 class="mb-1">🏢 Company Login</h4>
+    <p class="text-muted small">For recruiters and company representatives.</p>
+    <form method="post" novalidate>{% csrf_token %}
+      {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form %}
+        <div class="mb-3"><label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+        {% for e in field.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}</div>
+      {% endfor %}
+      <button class="btn btn-warning w-100">Login as Company</button>
+    </form>
+    <div class="d-flex justify-content-between mt-3">
+      <a href="{% url 'accounts:password_reset' %}">Forgot password?</a>
+      <a href="{% url 'accounts:company_register' %}">Register your company</a>
+    </div>
+    <hr>
+    <a href="{% url 'accounts:login' %}" class="small">Student / Admin login →</a>
+  </div></div>
+</div></div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm text-center">
+  <h1 class="display-5 fw-bold">Student Placement &amp; Recruitment Management System</h1>
+  <p class="lead text-muted">One place for students, companies and the placement officer.</p>
+  <a class="btn btn-primary btn-lg m-1" href="{% url 'accounts:login' %}">Login</a>
+  <a class="btn btn-outline-warning btn-lg m-1" href="{% url 'accounts:company_login' %}">Company Login</a>
+  <a class="btn btn-success btn-lg m-1" href="{% url 'accounts:student_register' %}">Student Register</a>
+  <a class="btn btn-warning btn-lg m-1" href="{% url 'accounts:company_register' %}">Company Register</a>
+</div>
+<div class="row text-center">
+  <div class="col-md-4"><div class="card h-100 shadow-sm"><div class="card-body"><h5>🎓 Students</h5><p>Build a profile, upload a resume, apply for jobs and track interviews.</p></div></div></div>
+  <div class="col-md-4"><div class="card h-100 shadow-sm"><div class="card-body"><h5>🏢 Companies</h5><p>Post jobs, set eligibility, shortlist and hire.</p></div></div></div>
+  <div class="col-md-4"><div class="card h-100 shadow-sm"><div class="card-body"><h5>🧑‍💼 Placement Officer</h5><p>Approve, manage, schedule and report.</p></div></div></div>
+</div>
+{% endblock %}

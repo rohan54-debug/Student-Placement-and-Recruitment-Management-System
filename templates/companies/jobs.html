@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}My Jobs{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h3>My Job Requirements</h3><a class="btn btn-primary" href="{% url 'companies:job_add' %}">+ Add Job</a></div>
+<div class="card shadow-sm"><div class="table-responsive"><table class="table table-hover mb-0">
+  <thead><tr><th>Position</th><th>Domain</th><th>Package</th><th>Location</th><th>Eligibility</th><th>Last Date</th><th>Status</th><th></th></tr></thead>
+  {% for j in jobs %}
+  <tr><td>{{ j.position }}</td><td>{{ j.domain }}</td><td>{{ j.package }} LPA</td><td>{{ j.location }}</td>
+      <td>≥{{ j.min_percentage }}% / {{ j.eligible_passout_year|default:"All yrs" }}</td><td>{{ j.last_date|default:"-" }}</td>
+      <td>{% if j.is_open %}<span class="badge bg-success">Open</span>{% else %}<span class="badge bg-secondary">Closed</span>{% endif %}</td>
+      <td class="text-nowrap">
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'companies:job_edit' j.pk %}">Edit</a>
+        <a class="btn btn-sm btn-outline-success" href="{% url 'companies:job_repost' j.pk %}">Repost</a>
+        <form method="post" action="{% url 'companies:job_delete' j.pk %}" class="d-inline" onsubmit="return confirm('Delete this job?')">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Delete</button></form>
+      </td></tr>
+  {% empty %}<tr><td colspan="8" class="text-center text-muted py-3">No jobs yet.</td></tr>{% endfor %}
+</table></div></div>
+{% endblock %}

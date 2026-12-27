@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Available Jobs{% endblock %}
+{% block content %}
+<h3 class="mb-3">Available Jobs</h3>
+<div class="row g-3">
+{% for r in rows %}
+  <div class="col-md-6"><div class="card shadow-sm h-100"><div class="card-body">
+    <h5>{{ r.job.position }} <small class="text-muted">@ {{ r.job.company.name }}</small></h5>
+    <p class="mb-1">📍 {{ r.job.location }} | 💰 {{ r.job.package }} LPA | {{ r.job.contract_type }}</p>
+    <p class="mb-1">Domain: {{ r.job.domain }} | Skills: {{ r.job.required_skills }}</p>
+    <p class="mb-2 small text-muted">Last date: {{ r.job.last_date|default:"Open" }}</p>
+    {% if r.applied %}<span class="badge bg-success">Applied</span>
+    {% elif r.eligible %}<span class="badge bg-primary">Eligible</span>
+    {% else %}<span class="badge bg-secondary">Not eligible</span>{% endif %}
+    <a class="btn btn-sm btn-outline-primary float-end" href="{% url 'students:job_detail' r.job.pk %}">Details</a>
+  </div></div></div>
+{% empty %}<p class="text-muted">No jobs available right now.</p>
+{% endfor %}
+</div>
+{% endblock %}
